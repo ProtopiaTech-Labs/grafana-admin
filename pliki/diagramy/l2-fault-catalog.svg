@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 1488 1408" class="c4" style="background:#fff" role="img" aria-label="Fault catalog">
+<style>
+:root{--bg:#f6f7f9;--fg:#1d2330;--muted:#5b6475;--card:#fff;--line:#7b8496;--area:#3b6fd8;
+--sys:#1f4fa8;--sys-fg:#fff;--app:#3b78e7;--store:#2f8f83;--comp:#6aa0f0;--actor:#0b3a82;--ext:#8a909c;
+--label-bg:#f6f7f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1280px;margin:0 auto;padding:24px 16px 64px}h1{font-size:26px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 24px}nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:28px;font-size:14px}
+nav a{color:var(--area);text-decoration:none}section{background:var(--card);border-radius:12px;padding:18px 18px 8px;margin:0 0 28px}
+h2{font-size:19px;margin:0 0 2px}.meta{color:var(--muted);font-size:13px;margin:0 0 6px}.desc{margin:0 0 10px}
+.wrap{overflow-x:auto}svg.c4{width:100%;min-width:720px;height:auto;font-family:system-ui,"Segoe UI",sans-serif}
+.box{stroke:none}.node .name{fill:#fff;font-weight:650;font-size:16px;text-anchor:middle}
+.node .kind,.node .caption{fill:#fff;opacity:.85;font-size:12px;text-anchor:middle}
+.system .box{fill:var(--sys)}.app .box{fill:var(--app)}.store .box{fill:var(--store)}.component .box{fill:var(--comp)}
+.actor .box{fill:var(--actor)}.external .box{fill:var(--ext)}
+.area{fill:none;stroke:var(--area);stroke-width:2;stroke-dasharray:8 6}.area-title{fill:var(--area);font-weight:650;font-size:16px}
+.area-title .kind{font-weight:400;font-size:13px}.conn{stroke:var(--line);stroke-width:1.6}.arrow{fill:var(--line)}
+.label-bg{fill:var(--label-bg);opacity:.92}.label{fill:var(--fg);font-size:12.5px;text-anchor:middle}
+</style><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow"/></marker></defs>
+<rect x="528" y="312" width="352" height="664" rx="12" class="area"/>
+<text x="544" y="340" class="area-title">Workshop automation<tspan class="kind"> [Software system]</tspan></text>
+<line x1="704" y1="160" x2="704" y2="400" class="conn" marker-end="url(#arr)"/>
+<line x1="612" y1="528" x2="220" y2="800" class="conn" marker-end="url(#arr)"/>
+<line x1="704" y1="528" x2="704" y2="800" class="conn" marker-end="url(#arr)"/>
+<line x1="796" y1="528" x2="1188" y2="800" class="conn" marker-end="url(#arr)"/>
+<line x1="704" y1="928" x2="704" y2="1200" class="conn" marker-end="url(#arr)"/>
+<rect x="630" y="261" width="149" height="38" rx="4" class="label-bg"/>
+<text x="704" y="276" class="label">Injects and reverts</text>
+<text x="704" y="292" class="label">faults with</text>
+<rect x="331" y="645" width="170" height="38" rx="4" class="label-bg"/>
+<text x="416" y="660" class="label">Keeps fault state in</text>
+<text x="416" y="676" class="label">resource group tags of</text>
+<rect x="648" y="645" width="113" height="38" rx="4" class="label-bg"/>
+<text x="704" y="660" class="label">Creates timed</text>
+<text x="704" y="676" class="label">experiments in</text>
+<rect x="907" y="637" width="170" height="54" rx="4" class="label-bg"/>
+<text x="992" y="652" class="label">Changes workloads as a</text>
+<text x="992" y="668" class="label">dedicated service</text>
+<text x="992" y="684" class="label">account in</text>
+<rect x="615" y="1045" width="178" height="38" rx="4" class="label-bg"/>
+<text x="704" y="1060" class="label">Injects faults into the</text>
+<text x="704" y="1076" class="label">pods of</text>
+<g class="node actor"><title>Deploys the environment, issues lab codes, switches fault scenarios and presents the SRE demo. Works through GitHub Actions workflows, not kubectl.</title>
+<rect x="576" y="0" width="256" height="160" rx="64" class="box"/>
+<text x="704.0" y="44" class="name">Trainer</text>
+<text x="704.0" y="62" class="kind">[Actor]</text>
+<text x="704.0" y="82" class="caption">Runs the workshop and demos</text>
+</g>
+<g class="node app"><title>Inject one fault from faults/catalog with an end time, undo faults when their time is up (separate workflow, every 15 min) and test weekly that each alert-detected fault raises an alert. Changes run as a dedicated service account; state lives in resource group tags, outside the cluster.</title>
+<rect x="576" y="400" width="256" height="128" rx="8" class="box"/>
+<text x="704.0" y="430" class="name">Fault catalog workflows</text>
+<text x="704.0" y="448" class="kind">[Container]</text>
+<text x="704.0" y="468" class="caption">Fault Inject, Fault Revert, Fault</text>
+<text x="704.0" y="484" class="caption">Coverage</text>
+</g>
+<g class="node system external"><title>Creates AKS, PostgreSQL, Event Hubs, the storage account and the container registry from infrastructure/*.bicep.</title>
+<rect x="0" y="800" width="256" height="128" rx="8" class="box"/>
+<text x="128.0" y="830" class="name">Azure Resource Manager</text>
+<text x="128.0" y="848" class="kind">[Software system, external]</text>
+<text x="128.0" y="868" class="caption">Bicep deployments</text>
+</g>
+<g class="node app"><title>Runs timed fault experiments in the cluster&#x27;s pods (module faults). Experiments sit in its own namespace, which participants and agents cannot list.</title>
+<rect x="576" y="800" width="256" height="128" rx="8" class="box"/>
+<text x="704.0" y="830" class="name">Chaos Mesh</text>
+<text x="704.0" y="848" class="kind">[Container]</text>
+<text x="704.0" y="868" class="caption">namespace chaos-mesh</text>
+</g>
+<g class="node system external"><title>Managed Kubernetes API of aks-observability-dev. Participants and agents reach it with namespace-scoped service accounts; local accounts are disabled.</title>
+<rect x="1152" y="800" width="256" height="128" rx="8" class="box"/>
+<text x="1280.0" y="830" class="name">AKS control plane</text>
+<text x="1280.0" y="848" class="kind">[Software system, external]</text>
+<text x="1280.0" y="868" class="caption">Kubernetes API, Entra ID + Azure</text>
+<text x="1280.0" y="884" class="caption">RBAC</text>
+</g>
+<g class="node system"><title>OpenTelemetry Demo 2.1.3 (fork ProtopiaTech/opentelemetry-demo, branch protopia, with Pyroscope SDKs). The system under observation: about 20 services in many languages, fault scenarios switched with flagd. Public at otel.workshop2.indexoutofrange.com.</title>
+<rect x="576" y="1200" width="256" height="128" rx="8" class="box"/>
+<text x="704.0" y="1230" class="name">Astronomy Shop</text>
+<text x="704.0" y="1248" class="kind">[Software system]</text>
+<text x="704.0" y="1268" class="caption">OTel Demo, namespace otel</text>
+</g>
+</svg>
