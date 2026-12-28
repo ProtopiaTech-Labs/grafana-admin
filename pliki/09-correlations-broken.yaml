@@ -1,0 +1,49 @@
+apiVersion: 1
+
+datasources:
+  - name: Loki
+    uid: loki
+    type: loki
+    access: proxy
+    url: http://loki-gateway.loki.svc.cluster.local
+    correlations:
+      - targetUID: tempo
+        label: Trace w Tempo
+        description: log payment → trace (regex na labels)
+        type: query
+        config:
+          field: Line
+          target:
+            queryType: traceql
+            query: ${traceId}
+          transformations:
+            - type: regex
+              field: labels
+              expression: '/"trace_id":"(\w+)"/'
+              mapValue: traceId
+
+      - targetUID: loki
+        label: Aktywność $${uname}
+        description: log Grafany → wszystkie wpisy tego użytkownika (logfmt)
+        type: query
+        config:
+          field: line
+          target:
+            expr: '{k8s_namespace_name="monitoring"} | k8s_container_name="grafana" | logfmt | uname="$${uname}"'
+            queryType: range
+          transformations:
+            - type: logfmt
+
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus-and-grafana-kub-prometheus.monitoring.svc.cluster.local:9090
+    correlations:
+      - label: Zgłoś w Gitei
+        description: usługa z błędami → nowe issue
+        config:
+          type: external
+          field: service
+          target:
+            url: https://gitea.workshop2.indexoutofrange.com/LOGIN/grafana-dashboards/issues/new?title=Bledy+w+$${service}&body=Zrodlo:+Grafana+Explore,+$${__value.raw}
